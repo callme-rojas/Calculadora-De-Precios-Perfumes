@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: calculadora-perfumes-frontend
+    env: static
+    plan: free
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://calculadora-perfumes-api.onrender.com/api

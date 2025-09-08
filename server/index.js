@@ -21,10 +21,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use('/uploads', express.static('uploads'));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Servir archivos estáticos del frontend en producción
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../client/build')));
-}
+// El servidor solo sirve la API, no el frontend
 
 // Rutas
 app.use('/api/auth', require('./routes/auth').router);
@@ -52,17 +49,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Ruta para servir el frontend en producción
-if (process.env.NODE_ENV === 'production') {
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
-  });
-} else {
-  // Ruta 404 para desarrollo
-  app.use('*', (req, res) => {
-    res.status(404).json({ error: 'Ruta no encontrada' });
-  });
-}
+// Ruta 404 para API
+app.use('*', (req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada' });
+});
 
 // Test de conexión a la base de datos al iniciar
 async function testDatabaseConnection() {

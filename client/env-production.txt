@@ -1,2 +1,0 @@
-# Configuración para producción
-REACT_APP_API_URL=https://calculadora-de-precios-perfumes.onrender.com/api

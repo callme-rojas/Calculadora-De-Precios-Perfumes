@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: calculadora-perfumes-api
+    name: calculadora-de-precios-perfumes
     env: node
     plan: free
     rootDir: server

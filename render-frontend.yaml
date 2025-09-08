@@ -8,4 +8,4 @@ services:
     staticPublishPath: ./build
     envVars:
       - key: REACT_APP_API_URL
-        value: https://calculadora-perfumes-api.onrender.com/api
+        value: https://calculadora-de-precios-perfumes.onrender.com/api

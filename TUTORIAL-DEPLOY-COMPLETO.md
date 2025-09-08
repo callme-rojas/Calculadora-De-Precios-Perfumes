@@ -37,7 +37,7 @@ git push origin main
 4. Conecta tu repositorio
 
 ### **Paso 2.3: Configuración del Backend**
-- **Name**: `calculadora-perfumes-api`
+- **Name**: `calculadora-de-precios-perfumes`
 - **Environment**: `Node`
 - **Root Directory**: `server`
 - **Build Command**: `npm install`
@@ -106,9 +106,9 @@ REACT_APP_API_URL=https://calculadora-perfumes-api.onrender.com/api
 ## 🔍 **Verificación Final**
 
 ### **URLs importantes:**
-- **Backend API**: `https://calculadora-perfumes-api.onrender.com`
+- **Backend API**: `https://calculadora-de-precios-perfumes.onrender.com`
 - **Frontend**: `https://calculadora-de-precios-perfumes-1.onrender.com`
-- **Health Check**: `https://calculadora-perfumes-api.onrender.com/api/health`
+- **Health Check**: `https://calculadora-de-precios-perfumes.onrender.com/api/health`
 
 ### **Endpoints de prueba:**
 - `GET /api/health` - Estado del servidor
@@ -144,6 +144,6 @@ REACT_APP_API_URL=https://calculadora-perfumes-api.onrender.com/api
 
 ### **URLs finales:**
 - **Frontend**: `https://calculadora-de-precios-perfumes-1.onrender.com`
-- **Backend**: `https://calculadora-perfumes-api.onrender.com`
+- **Backend**: `https://calculadora-de-precios-perfumes.onrender.com`
 
 ¡Tu aplicación estará completamente desplegada y funcionando! 🚀

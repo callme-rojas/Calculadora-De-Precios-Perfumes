@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const path = require('path');
 require('dotenv').config();
 
 // Importar configuración de base de datos
@@ -19,6 +20,11 @@ app.use(express.json({ limit: '50mb' }));
 // Servir archivos estáticos (fotos subidas)
 app.use('/uploads', express.static('uploads'));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// Servir archivos estáticos del frontend en producción
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../client/build')));
+}
 
 // Rutas
 app.use('/api/auth', require('./routes/auth').router);
@@ -46,10 +52,17 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Ruta 404
-app.use('*', (req, res) => {
-  res.status(404).json({ error: 'Ruta no encontrada' });
-});
+// Ruta para servir el frontend en producción
+if (process.env.NODE_ENV === 'production') {
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+  });
+} else {
+  // Ruta 404 para desarrollo
+  app.use('*', (req, res) => {
+    res.status(404).json({ error: 'Ruta no encontrada' });
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`🚀 Servidor ejecutándose en puerto ${PORT}`);

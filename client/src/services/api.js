@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.EACT_APP_API_URL='https://calculadora-perfumes-api.onrender.com/api'
+
 
 // Crear instancia de axios
 const api = axios.create({

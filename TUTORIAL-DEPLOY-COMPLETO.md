@@ -48,7 +48,7 @@ git push origin main
 NODE_ENV=production
 PORT=5000
 DATABASE_URL=postgresql://postgres.qkeleyqyuavoyjrrscjq:SSETrDVc9Ce9RtcM@aws-1-sa-east-1.pooler.supabase.com:5432/postgres
-CORS_ORIGIN=https://calculadora-perfumes-frontend.onrender.com
+CORS_ORIGIN=https://calculadora-de-precios-perfumes-1.onrender.com
 ```
 
 ### **Paso 2.5: Deploy**
@@ -99,7 +99,7 @@ REACT_APP_API_URL=https://calculadora-perfumes-api.onrender.com/api
 ### **Paso 4.5: Deploy**
 1. Click "Create Static Site"
 2. Espera 5-10 minutos
-3. Verifica: `https://calculadora-perfumes-frontend.onrender.com`
+3. Verifica: `https://calculadora-de-precios-perfumes-1.onrender.com`
 
 ---
 
@@ -107,7 +107,7 @@ REACT_APP_API_URL=https://calculadora-perfumes-api.onrender.com/api
 
 ### **URLs importantes:**
 - **Backend API**: `https://calculadora-perfumes-api.onrender.com`
-- **Frontend**: `https://calculadora-perfumes-frontend.onrender.com`
+- **Frontend**: `https://calculadora-de-precios-perfumes-1.onrender.com`
 - **Health Check**: `https://calculadora-perfumes-api.onrender.com/api/health`
 
 ### **Endpoints de prueba:**
@@ -141,5 +141,9 @@ REACT_APP_API_URL=https://calculadora-perfumes-api.onrender.com/api
 ✅ **Frontend**: Aplicación React funcionando en Render
 ✅ **Base de datos**: Conectada a Supabase
 ✅ **Comunicación**: Frontend → Backend → Base de datos
+
+### **URLs finales:**
+- **Frontend**: `https://calculadora-de-precios-perfumes-1.onrender.com`
+- **Backend**: `https://calculadora-perfumes-api.onrender.com`
 
 ¡Tu aplicación estará completamente desplegada y funcionando! 🚀

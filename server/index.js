@@ -64,8 +64,24 @@ if (process.env.NODE_ENV === 'production') {
   });
 }
 
-app.listen(PORT, () => {
+// Test de conexión a la base de datos al iniciar
+async function testDatabaseConnection() {
+  try {
+    console.log('🔍 Probando conexión a la base de datos...');
+    const result = await pool.query('SELECT NOW() as current_time');
+    console.log('✅ Conexión a base de datos exitosa!');
+    console.log('⏰ Hora del servidor:', result.rows[0].current_time);
+  } catch (error) {
+    console.error('❌ Error de conexión a la base de datos:', error.message);
+    console.error('🔍 Detalles del error:', error);
+  }
+}
+
+app.listen(PORT, async () => {
   console.log(`🚀 Servidor ejecutándose en puerto ${PORT}`);
   console.log(`📊 Dashboard: http://localhost:${PORT}/api/health`);
+  
+  // Probar conexión a la base de datos
+  await testDatabaseConnection();
 });
 
